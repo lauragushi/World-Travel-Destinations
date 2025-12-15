@@ -1,165 +1,186 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>World Travel Destinations</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            margin: 0;
-            font-family: 'Poppins', sans-serif;
-            background: #f5f7fa;
-            color: #333;
-        }
-
-        header {
-            background: linear-gradient(to right, #0084ff, #00c2ff);
-            padding: 40px 20px;
-            text-align: center;
-            color: white;
-        }
-
-        header h1 {
-            font-size: 3rem;
-            margin: 0;
-        }
-
-        header p {
-            font-size: 1.2rem;
-            margin-top: 10px;
-            opacity: 0.9;
-        }
-
-        .search-container {
-            text-align: center;
-            margin: 30px 0;
-        }
-
-        .search-container input {
-            width: 50%;
-            max-width: 400px;
-            padding: 12px 15px;
-            border-radius: 30px;
-            border: 1px solid #ccc;
-            outline: none;
-            font-size: 1rem;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 25px;
-            padding: 30px;
-            max-width: 1300px;
-            margin: auto;
-        }
-
-        .card {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-        }
-
-        .card img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-        }
-
-        .card-content {
-            padding: 20px;
-        }
-
-        .card-content h3 {
-            margin: 0 0 10px;
-            font-size: 1.3rem;
-            font-weight: 600;
-        }
-
-        .card-content p {
-            font-size: 0.95rem;
-            opacity: 0.85;
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>World Travel Destinations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+    body { margin:0; font-family:'Poppins', sans-serif; background:#f5f7fa; color:#333; }
+    header { background:linear-gradient(to right,#0084ff,#00c2ff); padding:40px 20px; text-align:center; color:white; }
+    header h1 { font-size:3rem; margin:0; }
+    .search-container { text-align:center; margin:20px 0; }
+    .search-container input { width:50%; max-width:400px; padding:12px 15px; border-radius:30px; border:1px solid #ccc; outline:none; font-size:1rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:25px; padding:30px; max-width:1300px; margin:auto; }
+    .card { background:white; border-radius:15px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,0.1); transition:transform 0.3s ease, box-shadow 0.3s ease; cursor:pointer; }
+    .card:hover { transform:translateY(-6px); box-shadow:0 6px 20px rgba(0,0,0,0.15); }
+    .card img { width:100%; height:180px; object-fit:cover; }
+    .card-content { padding:20px; }
+    .card-content h3 { margin:0 0 10px; font-size:1.3rem; font-weight:600; }
+    .card-content p { font-size:0.95rem; opacity:0.85; }
+    .back-button { display:block; margin:20px auto; padding:10px 20px; background:#0084ff; color:white; border:none; border-radius:30px; cursor:pointer; font-size:1rem; }
+    .back-button:hover { background:#00c2ff; }
+</style>
 </head>
 <body>
 
 <header>
-    <h1>Explore All Continents</h1>
-    <p>Discover beauty, culture, and adventure across the entire world.</p>
+    <h1>Explore World Destinations</h1>
 </header>
 
 <div class="search-container">
-    <input type="text" id="search" placeholder="Search continents..." />
+    <input type="text" id="search" placeholder="Search continents or countries..." />
 </div>
 
-<div class="grid" id="continentGrid"></div>
+<div class="grid" id="grid"></div>
+
+<button id="backBtn" class="back-button" style="display:none;">Back to Continents</button>
 
 <script>
-    const continents = [
-        {
-            name: "Africa",
-            description: "Home to stunning wildlife, vast deserts, vibrant cultures, and natural wonders.",
-            image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80"
-        },
-        {
-            name: "Asia",
-            description: "The largest continent, rich in ancient history, temples, megacities, and diverse landscapes.",
-            image: "https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&w=1000&q=80"
-        },
-        {
-            name: "Europe",
-            description: "Known for its architecture, art, history, charming towns, and iconic landmarks.",
-            image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1000&q=80"
-        },
-        {
-            name: "North America",
-            description: "A mix of modern cities, national parks, beaches, and cultural diversity.",
-            image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80"
-        },
-    
- 
-        {
-            name: "Australia & Oceania",
-            description: "Beautiful beaches, coral reefs, islands, and unique wildlife.",
-            image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80"
-        }
-    ];
+const grid = document.getElementById("grid");
+const backBtn = document.getElementById("backBtn");
+const searchInput = document.getElementById("search");
 
-    function displayContinents(list) {
-        const grid = document.getElementById("continentGrid");
+// Strukturë të dhënash: Kontinente dhe shtete
+const continents = [
+    {
+        name:"Africa",
+        image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80",
+        countries:[
+            { name:"Egypt", description:"Piramidat dhe lumi Nil", image:"https://media.istockphoto.com/id/178375366/photo/full-sphynx-profile-pyramid-giza-egypt.jpg?s=612x612&w=0&k=20&c=qtwWxnlVtMLTveuGchQSEyHgU2XNgMnZfz6egnMg0sI=" },
+            { name:"South Africa", description:"Safari dhe parqe kombëtare", image:"https://media.istockphoto.com/id/620737858/photo/cape-town-and-the-12-apostels-from-above.jpg?s=612x612&w=0&k=20&c=WPP0CFtX4y-eHwplbZ1DvPP9bnGjjpz4U4ZZvj8i8Tc=" }
+        ]
+    },
+    {
+        name:"Europe",
+        image:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1000&q=80",
+        countries:[
+            { name:"France", description:"Paris dhe Kulla Eiffel", image:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80" },
+            { name:"Italy", description:"Romë, Venezia, dhe Ushqim fantastik", image:"https://media.istockphoto.com/id/539115110/photo/colosseum-in-rome-and-morning-sun-italy.jpg?s=612x612&w=0&k=20&c=9NtFxHI3P2IBWRY9t0NrfPZPR4iusHmVLbXg2Cjv9Fs=" }
+        ]
+    },
+    {
+        name:"Asia",
+        image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtXjJzjBoXYMZUjB6rLYoQupIWhfyWKbSjZw&s",
+        countries:[
+            { name:"Japan", description:"Tokio dhe tempullat historike", image:"https://media.istockphoto.com/id/876560704/photo/fuji-japan-in-spring.jpg?s=612x612&w=0&k=20&c=j1VZlzfNcsjQ4q4yHXJEohSrBZJf6nUhh2_smM4eioQ=" },
+            { name:"Thailand", description:"Plazhet dhe kultura exotike", image:"https://img.freepik.com/free-photo/landmark-pagoda-doi-inthanon-national-park-chiang-mai-thailand_335224-779.jpg?semt=ais_hybrid&w=740&q=80" }
+        ]
+    },
+    {
+        name:"North America",
+        image:"https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80",
+        countries:[
+            { name:"USA", description:"New York dhe Grand Canyon", image:"https://media.istockphoto.com/id/1454217037/photo/statue-of-liberty-and-new-york-city-skyline-with-manhattan-financial-district-world-trade.jpg?s=612x612&w=0&k=20&c=6V54_qVlDfo59GLEdY2W8DOjLbbHTJ9y4AnJ58a3cis=" },
+            { name:"Canada", description:"Niagara Falls dhe male të bukura", image:"https://media.istockphoto.com/id/1346270784/photo/niagara-falls-horseshoe-falls.jpg?s=612x612&w=0&k=20&c=ra4FaCjLDTMjatCIOTCJP-ilDr0amtzMgI8aAjyf3qU=" }
+        ]
+    },
+    {
+        name:"Australia & Oceania",
+        image:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80",
+        countries:[
+            { name:"Australia", description:"Sydney Opera House dhe plazhet e bukura", image:"https://media.istockphoto.com/id/951374324/photo/sydney-opera-house-dawn.jpg?s=612x612&w=0&k=20&c=yaVVS_w4GrC6z33W6m_aSi5UtR0LE7s5TSvBWmcdPak=" },
+            { name:"New Zealand", description:"Malet dhe natyra e jashtëzakonshme", image:"https://media.istockphoto.com/id/898280184/photo/panoramic-view-nature-landscape-in-south-island-new-zealand.jpg?s=612x612&w=0&k=20&c=XMVl34nF8p7U3CzJc3E_TGdqLhXwQ9zEU6WSvF-_Iu8=" }
+        ]
+    },
+    {
+        name:"South America",
+        image:"https://media.istockphoto.com/id/935746242/photo/mata-atlantica-atlantic-forest-in-brazil.jpg?s=612x612&w=0&k=20&c=NqE6m2Q8J2w6M7x7Pi8VxnMzLzq-HJQvCt5EMuvMU5o=",
+        countries:[
+            { name:"Brazil", description:"Rio de Janeiro dhe Kultura e Karnevalit", image:"https://media.istockphoto.com/id/534215078/photo/rio-de-janeiro-aerial.jpg?s=612x612&w=0&k=20&c=thNSIlO9vpW63UD8nunQYC2wia3nnwEPlW7fXlTmlJo=" },
+            { name:"Argentina", description:"Buenos Aires dhe Patagoni", image:"https://media.istockphoto.com/id/1536454228/photo/casa-rosada-office-of-the-president-of-argentina-located-on-landmark-historic-plaza-de-mayo.jpg?s=612x612&w=0&k=20&c=tAQzAi0Ktxv_EDCQiLBSjIRnTYUexecgJulCQkWkQow=" }
+        ]
+    },
+   
+];
+
+// Merr vlerën e ruajtur nga localStorage
+const savedSearch = localStorage.getItem("searchValue") || "";
+searchInput.value = savedSearch;
+
+// Funksion për shfaqjen e kontinenteve
+function showContinents(filteredContinents = continents) {
+    grid.innerHTML = "";
+    backBtn.style.display = "none";
+    filteredContinents.forEach(continent => {
+        const card = document.createElement("div");
+        card.classList.add("card");
+        card.innerHTML = `
+            <img src="${continent.image}" alt="${continent.name}">
+            <div class="card-content"><h3>${continent.name}</h3></div>
+        `;
+        card.addEventListener("click", () => showCountries(continent));
+        grid.appendChild(card);
+    });
+}
+
+// Funksion për shfaqjen e shteteve të një kontinenti
+function showCountries(continent) {
+    grid.innerHTML = "";
+    backBtn.style.display = "block";
+    continent.countries.forEach(country => {
+        const card = document.createElement("div");
+        card.classList.add("card");
+        card.innerHTML = `
+            <img src="${country.image}" alt="${country.name}">
+            <div class="card-content">
+                <h3>${country.name}</h3>
+                <p>${country.description}</p>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+// Event për butonin Back
+backBtn.addEventListener("click", () => showContinents());
+
+// Funksion për filtrimin me search
+function filterSearch(value) {
+    value = value.toLowerCase();
+    localStorage.setItem("searchValue", value);
+
+    const matchedCountries = [];
+    const matchedContinents = [];
+
+    continents.forEach(continent => {
+        if(continent.name.toLowerCase().includes(value)) matchedContinents.push(continent);
+        continent.countries.forEach(c => {
+            if(c.name.toLowerCase().includes(value)) matchedCountries.push(c);
+        });
+    });
+
+    if(matchedCountries.length > 0) {
         grid.innerHTML = "";
-        list.forEach(continent => {
+        backBtn.style.display = "block";
+        matchedCountries.forEach(country => {
             const card = document.createElement("div");
             card.classList.add("card");
             card.innerHTML = `
-                <img src="${continent.image}" alt="${continent.name}">
+                <img src="${country.image}" alt="${country.name}">
                 <div class="card-content">
-                    <h3>${continent.name}</h3>
-                    <p>${continent.description}</p>
+                    <h3>${country.name}</h3>
+                    <p>${country.description}</p>
                 </div>
             `;
             grid.appendChild(card);
         });
+    } else {
+        showContinents(matchedContinents.length ? matchedContinents : continents);
     }
+}
 
-    displayContinents(continents);
+// Event listener për search
+searchInput.addEventListener("input", e => filterSearch(e.target.value));
 
-    document.getElementById("search").addEventListener("input", e => {
-        const value = e.target.value.toLowerCase();
-        const filtered = continents.filter(c => c.name.toLowerCase().includes(value));
-        displayContinents(filtered);
-    });
+// Shfaq fillimisht
+if(savedSearch) {
+    filterSearch(savedSearch);
+} else {
+    showContinents();
+}
 </script>
 
 </body>
